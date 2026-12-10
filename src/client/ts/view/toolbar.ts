@@ -10,9 +10,7 @@ function createButton(svg: string, event: ControllerEvent, i18n: string): HTMLEl
 		class: 'toolbar-button',
 		i18n: { title: i18n, },
 		innerHTML: svg,
-		events: {
-			click: () => Controller.dispatchEvent(event, {}),
-		},
+		$click: () => Controller.dispatchEvent(event, {}),
 	});
 }
 
@@ -50,15 +48,11 @@ export class Toolbar {
 					childs: [
 						/*createElement('div', {
 							innerText: 'characters',
-							events: {
-								click: () => Controller.dispatchEvent(new CustomEvent('displaycharacters')),
-							},
+							$click: () => Controller.dispatchEvent(new CustomEvent('displaycharacters')),
 						}),
 						createElement('div', {
 							innerText: 'weapons',
-							events: {
-								click: () => Controller.dispatchEvent(new CustomEvent('displayweapons')),
-							},
+							$click: () => Controller.dispatchEvent(new CustomEvent('displayweapons')),
 						}),*/
 					],
 				}),
@@ -67,17 +61,13 @@ export class Toolbar {
 					childs: [
 						this.#htmlActivitySelector = createElement('select', {
 							class: 'toolbar-activity-selector',
-							events: {
-								change: (event: InputEvent) => this.#handleActivitySelected((event.target as HTMLSelectElement).value),
-							},
+							$change: event => this.#handleActivitySelected((event.target as HTMLSelectElement).value),
 						}) as HTMLSelectElement,
 						this.#htmlActivityModifiers = createElement('input', {
 							class: 'toolbar-activity-modifiers',
 							placeholder: 'loadout injured haste aggressive',
-							events: {
-								change: (event: InputEvent) => this.#handleActivityModifiersChanged((event.target as HTMLSelectElement).value),
-								keyup: (event: InputEvent) => this.#handleActivityModifiersChanged((event.target as HTMLSelectElement).value),
-							},
+							$change: event => this.#handleActivityModifiersChanged((event.target as HTMLSelectElement).value),
+							$keyup: event => this.#handleActivityModifiersChanged((event.target as HTMLSelectElement).value),
 						}) as HTMLInputElement,
 					],
 				}),

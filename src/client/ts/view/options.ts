@@ -43,23 +43,17 @@ export class Options {
 									this.#htmlFreeRotation = createElement('harmony-switch', {
 										class: 'large',
 										'data-i18n': '#free_rotation',
-										events: {
-											change: (event: CustomEvent<HarmonySwitchChange>) => OptionsManager.setItem('app.cameras.orbit.polarrotation', event.detail.state)
-										}
+										$change: event => OptionsManager.setItem('app.cameras.orbit.polarrotation', (event as CustomEvent<HarmonySwitchChange>).detail.state)
 									}) as HTMLHarmonySwitchElement,
 									this.#htmlOrthoCam = createElement('harmony-switch', {
 										class: 'large',
 										'data-i18n': '#orthographic_camera',
-										events: {
-											change: (event: CustomEvent<HarmonySwitchChange>) => OptionsManager.setItem('app.cameras.default.orthographic', event.detail.state)
-										}
+										$change: event => OptionsManager.setItem('app.cameras.default.orthographic', (event as CustomEvent<HarmonySwitchChange>).detail.state)
 									}) as HTMLHarmonySwitchElement,
 									createElement('div', {
 										class: 'option-button',
 										i18n: '#reset_camera',
-										events: {
-											click: () => Controller.dispatchEvent(ControllerEvent.ResetCamera),
-										}
+										$click: () => Controller.dispatchEvent(ControllerEvent.ResetCamera),
 									}),
 								],
 							}),
@@ -69,43 +63,31 @@ export class Options {
 									this.#htmlHideItemsName = createElement('harmony-switch', {
 										class: 'large',
 										'data-i18n': '#hideitemname',
-										events: {
-											change: (event: CustomEvent<HarmonySwitchChange>) => OptionsManager.setItem('app.itemselector.hideitemname', event.detail.state)
-										}
+										$change: event => OptionsManager.setItem('app.itemselector.hideitemname', (event as CustomEvent<HarmonySwitchChange>).detail.state),
 									}) as HTMLHarmonySwitchElement,
 									this.#htmlShowPedestal = createElement('harmony-switch', {
 										class: 'large',
 										'data-i18n': '#show_pedestal',
-										events: {
-											change: (event: CustomEvent<HarmonySwitchChange>) => OptionsManager.setItem('app.showpedestal', event.detail.state)
-										}
+										$change: event => OptionsManager.setItem('app.showpedestal', (event as CustomEvent<HarmonySwitchChange>).detail.state),
 									}) as HTMLHarmonySwitchElement,
 									this.#htmlShowMetamorphosis = createElement('harmony-switch', {
 										class: 'large',
 										'data-i18n': '#show_metamorphosis',
-										events: {
-											change: (event: CustomEvent<HarmonySwitchChange>) => OptionsManager.setItem('app.showmetamorphosis', event.detail.state)
-										}
+										$change: event => OptionsManager.setItem('app.showmetamorphosis', (event as CustomEvent<HarmonySwitchChange>).detail.state),
 									}) as HTMLHarmonySwitchElement,
 									this.#htmlShowPrices = createElement('harmony-switch', {
 										class: 'large',
 										'data-i18n': '#get_market_prices',
-										events: {
-											change: (event: CustomEvent<HarmonySwitchChange>) => OptionsManager.setItem('app.market.automarket', event.detail.state)
-										}
+										$change: event => OptionsManager.setItem('app.market.automarket', (event as CustomEvent<HarmonySwitchChange>).detail.state),
 									}) as HTMLHarmonySwitchElement,
 									this.#htmlCurrency = createElement('select', {
 										class: 'options-currencies',
-										events: {
-											change: (event: CustomEvent<HarmonySwitchChange>) => OptionsManager.setItem('app.market.currency', event.detail.state)
-										}
+										$change: event => OptionsManager.setItem('app.market.currency', (event as CustomEvent<HarmonySwitchChange>).detail.state),
 									}) as HTMLSelectElement,
 									this.#htmlShowEffects = createElement('harmony-switch', {
 										class: 'large',
 										'data-i18n': '#show_effects',
-										events: {
-											change: (event: CustomEvent<HarmonySwitchChange>) => OptionsManager.setItem('app.showeffects', event.detail.state)
-										}
+										$change: event => OptionsManager.setItem('app.showeffects', (event as CustomEvent<HarmonySwitchChange>).detail.state),
 									}) as HTMLHarmonySwitchElement,
 								],
 							}),
@@ -120,8 +102,8 @@ export class Options {
 											}),
 											createElement('input', {
 												list: 'loadout-application-options-size-list',
-												$input: (event: InputEvent) => OptionsManager.setItem('app.picture.size', (event.target as HTMLInputElement).value),
-												$keydown: (event: MouseEvent) => event.stopPropagation(),
+												$input: event => OptionsManager.setItem('app.picture.size', (event.target as HTMLInputElement).value),
+												$keydown: event => event.stopPropagation(),
 											}),
 											htmlRecordVideoSizeList = createElement('datalist', {
 												id: 'loadout-application-options-size-list',
@@ -130,7 +112,7 @@ export class Options {
 									}),
 									createElement('div', {
 										child: createElement('harmony-color-picker', {
-											$change: (event: CustomEvent) => OptionsManager.setItem('app.backgroundcolor', (event as CustomEvent<ColorPickerEventData>).detail.hex.toUpperCase()),
+											$change: event => OptionsManager.setItem('app.backgroundcolor', (event as CustomEvent<ColorPickerEventData>).detail.hex.toUpperCase()),
 										}) as HTMLHarmonyColorPickerElement,
 									}),
 								],
@@ -143,11 +125,9 @@ export class Options {
 					}),
 					createElement('harmony-tab', {
 						'data-i18n': '#shader_editor',
-						events: {
-							activated: (event: Event) => {
-								this.#shaderEditor.initEditor({ aceUrl: './assets/js/ace-builds/src-min/ace.js', displayCustomShaderButtons: true });
-								(event.target as HTMLHarmonyTabElement).append(this.#shaderEditor.htmlElement);
-							},
+						$activated: (event: Event) => {
+							this.#shaderEditor.initEditor({ aceUrl: './assets/js/ace-builds/src-min/ace.js', displayCustomShaderButtons: true });
+							(event.target as HTMLHarmonyTabElement).append(this.#shaderEditor.htmlElement);
 						},
 					}),
 					this.#htmlTabImport = createElement('harmony-tab', {
@@ -163,15 +143,11 @@ export class Options {
 										'data-i18n': '#import_models_locally',
 										'data-accept': '.zip,.vpk',
 										'data-tooltip-i18n': '#import_models_zip_tooltip',
-										events: {
-											change: (event: Event) => { void this.#importModels((event.target as HTMLHarmonyFileInputElement).files, htmlOverrideGameModels.state as boolean) },
-										},
+										$change: event => { void this.#importModels((event.target as HTMLHarmonyFileInputElement).files, htmlOverrideGameModels.state as boolean) },
 									}),
 									htmlOverrideGameModels = createElement('harmony-switch', {
 										'data-i18n': '#override_game_models',
-										events: {
-											change: () => OptionsManager.setItem('app.repositories.import.overridemodels', htmlOverrideGameModels.state),
-										},
+										$change: () => OptionsManager.setItem('app.repositories.import.overridemodels', htmlOverrideGameModels.state),
 									}) as HTMLHarmonySwitchElement,
 								],
 							}),
@@ -262,34 +238,28 @@ export class Options {
 		const repositoryView = createElement('harmony3d-repository', {
 			parent: this.#htmlTabImport,
 			adoptStyle: repositoryEntryCSS,
-			events: {
-				fileclick: (event: CustomEvent<RepositoryEntry>) => console.info(event.detail.getFullName()),
-				directoryclick: (event: CustomEvent<RepositoryEntry>) => console.info(event.detail.getFullName(), event),
-				entrycreated: (event: CustomEvent<EntryCreated>) => {
-					createElement('div', {
-						class: 'custom-buttons',
-						parent: event.detail.view,
-						slot: 'custom',
-						childs: [
-							createElement('button', {
-								i18n: '#add_to_scene',
-								events: {
-									click: () => { void this.#addModel(event.detail.entry) },
-								}
-							}),
-							/*
-							createElement('button', {
-								i18n: '#add_to_current_character',
-								events: {
-									click: () => this.#addModel((event as CustomEvent).detail.entry, CharacterManager.getCurrentCharacter()?.characterModel),
-								}
-							}),
-							*/
-						]
-					});
-					I18n.observeElement(event.detail.view);
-				},
-			}
+			$fileclick: (event: CustomEvent<RepositoryEntry>) => console.info(event.detail.getFullName()),
+			$directoryclick: (event: CustomEvent<RepositoryEntry>) => console.info(event.detail.getFullName(), event),
+			$entrycreated: (event: CustomEvent<EntryCreated>) => {
+				createElement('div', {
+					class: 'custom-buttons',
+					parent: event.detail.view,
+					slot: 'custom',
+					childs: [
+						createElement('button', {
+							i18n: '#add_to_scene',
+							$click: () => { void this.#addModel(event.detail.entry) },
+						}),
+						/*
+						createElement('button', {
+							i18n: '#add_to_current_character',
+							$click: () => this.#addModel((event as CustomEvent).detail.entry, CharacterManager.getCurrentCharacter()?.characterModel),
+						}),
+						*/
+					]
+				});
+				I18n.observeElement(event.detail.view);
+			},
 		}) as HTMLRepositoryElement;
 		repositoryView.setFilter({ extension: 'vmdl_c', directories: false });
 		repositoryView.setRepository(repo);

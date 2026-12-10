@@ -59,9 +59,7 @@ export class StyleSelector {
 				class: 'style-selector-item-style',
 				parent: htmlItemStyles,
 				innerText: item.getStyle(Number(styleId)).name as string,
-				events: {
-					click: () => item.setStyle(Number(styleId)),
-				},
+				$click: () => item.setStyle(Number(styleId)),
 			});
 		}
 		return htmlSelector;

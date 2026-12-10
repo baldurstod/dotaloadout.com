@@ -19,48 +19,34 @@ export class Export3DPopover {
 			childs: [
 				this.#html3DExportTexture = createElement('harmony-switch', {
 					'data-i18n': '#export_textures',
-					events: {
-						change: (event: Event) => OptionsManager.setItem('app.objexporter.exporttextures', (event.target as HTMLHarmonySwitchElement).state),
-					}
+					$change: (event: Event) => OptionsManager.setItem('app.objexporter.exporttextures', (event.target as HTMLHarmonySwitchElement).state),
 				}) as HTMLHarmonySwitchElement,
 				this.#html3DSingleMesh = createElement('harmony-switch', {
 					'data-i18n': '#single_mesh',
-					events: {
-						change: (event: Event) => OptionsManager.setItem('app.objexporter.singlemesh', (event.target as HTMLHarmonySwitchElement).state),
-					}
+					$change: (event: Event) => OptionsManager.setItem('app.objexporter.singlemesh', (event.target as HTMLHarmonySwitchElement).state),
 				}) as HTMLHarmonySwitchElement,
 				this.#html3DSmoothMesh = createElement('harmony-switch', {
 					'data-i18n': '#smooth_mesh',
-					events: {
-						change: (event: Event) => OptionsManager.setItem('app.objexporter.subdivide', (event.target as HTMLHarmonySwitchElement).state),
-					}
+					$change: (event: Event) => OptionsManager.setItem('app.objexporter.subdivide', (event.target as HTMLHarmonySwitchElement).state),
 				}) as HTMLHarmonySwitchElement,
 				this.#html3DMerge = createElement('harmony-switch', {
 					'data-i18n': '#merge_vertices',
-					events: {
-						change: (event: Event) => OptionsManager.setItem('app.objexporter.mergevertices', (event.target as HTMLHarmonySwitchElement).state),
-					}
+					$change: (event: Event) => OptionsManager.setItem('app.objexporter.mergevertices', (event.target as HTMLHarmonySwitchElement).state),
 				}) as HTMLHarmonySwitchElement,
 				this.#html3DShowDialog = createElement('harmony-switch', {
 					'data-i18n': '#show_this_dialog',
-					events: {
-						change: (event: Event) => OptionsManager.setItem('app.objexporter.askoptions', (event.target as HTMLHarmonySwitchElement).state),
-					}
+					$change: (event: Event) => OptionsManager.setItem('app.objexporter.askoptions', (event.target as HTMLHarmonySwitchElement).state),
 				}) as HTMLHarmonySwitchElement,
 				createElement('button', {
 					i18n: '#export_for_3d_print',
-					events: {
-						click: () => {
-							Controller.dispatchEvent<void>(ControllerEvent.ExportObj);
-							this.#hide();
-						},
-					}
+					$click: () => {
+						Controller.dispatchEvent<void>(ControllerEvent.ExportObj);
+						this.#hide();
+					},
 				}),
 				createElement('button', {
 					i18n: '#cancel',
-					events: {
-						click: () => this.#hide(),
-					}
+					$click: () => this.#hide(),
 				}),
 
 			]

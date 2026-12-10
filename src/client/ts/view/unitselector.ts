@@ -45,9 +45,7 @@ export class UnitSelector {
 			class: 'unit',
 			'data-i18n': Units.getName(unitID),
 			parent: this.#htmlUnits,
-			events: {
-				change: (event: CustomEvent<HarmonySwitchChange>) => { void OptionsManager.setSubItem('app.units.display', unitID, event.detail.state) },
-			},
+			$change: event => { void OptionsManager.setSubItem('app.units.display', unitID, (event as CustomEvent<HarmonySwitchChange>).detail.state) },
 		}) as HTMLHarmonySwitchElement;
 
 		void (async (): Promise<void> => {
@@ -69,10 +67,8 @@ export class UnitSelector {
 					max: modelCount - 1,
 					steap: 1,
 					value: String(this.#character?.getModelId()),
-					events: {
-						input: (event: Event) => { void this.#character?.setModelId(Number((event.target as HTMLInputElement).value)) },
-						//OptionsManager.setSubItem('app.units.display', unitID, event.target.checked),
-					},
+					$input: event => { void this.#character?.setModelId(Number((event.target as HTMLInputElement).value)) },
+					//OptionsManager.setSubItem('app.units.display', unitID, event.target.checked),
 					//checked: OptionsManager.getSubItem('app.units.display', unitID),
 				}),
 			]

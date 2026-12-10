@@ -39,9 +39,7 @@ export class ItemSlots {
 							//innerText: characterTemplate.name,
 						}),
 					],
-					events: {
-						click: () => Controller.dispatchEvent<void>(ControllerEvent.OpenCharacterSelector),
-					},
+					$click: () => Controller.dispatchEvent<void>(ControllerEvent.OpenCharacterSelector),
 				}),
 				this.#htmlSlotsContainer = createElement('div', { class: 'item-slots-list' }),
 
@@ -93,22 +91,18 @@ export class ItemSlots {
 						createElement('div', {
 							class: 'item-slot-remove',
 							innerHTML: closeSVG,
-							events: {
-								click: (event: Event) => {
-									Controller.dispatchEvent(ControllerEvent.RemoveItem, {
-										detail: {
-											character: this.#currentCharacter,
-											itemID: htmlItemSlot.getAttribute('item-id'),
-										}
-									});
-									event.stopPropagation();
-								}
+							$click: event => {
+								Controller.dispatchEvent(ControllerEvent.RemoveItem, {
+									detail: {
+										character: this.#currentCharacter,
+										itemID: htmlItemSlot.getAttribute('item-id'),
+									}
+								});
+								event.stopPropagation();
 							},
 						}),
 					],
-					events: {
-						click: () => Controller.dispatchEvent(ControllerEvent.SlotClick, { detail: itemSlot.SlotName }),
-					},
+					$click: () => Controller.dispatchEvent(ControllerEvent.SlotClick, { detail: itemSlot.SlotName }),
 				});
 				if ((itemSlot?.DisplayInLoadout ?? '1') == '0') {
 					hide(htmlItemSlot);

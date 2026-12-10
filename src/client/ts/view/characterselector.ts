@@ -43,9 +43,7 @@ export class CharacterSelector {
 					childs: [
 						this.#htmlFilterName = createElement('input', {
 							class: 'characters-filter-name',
-							events: {
-								keyup: (event: InputEvent) => this.#setNameFilter((event.target as HTMLInputElement).value)
-							},
+							$keyup: event => this.#setNameFilter((event.target as HTMLInputElement).value),
 						}) as HTMLInputElement,
 						this.#htmlSortField = createElement('select', {
 							class: 'characters-sort-field',
@@ -55,9 +53,7 @@ export class CharacterSelector {
 								createElement('option', { innerText: 'female' }),
 							],
 							value: this.#sortField,
-							events: {
-								change: (event: Event) => OptionsManager.setItem(SORT_FIELD, (event.target as HTMLSelectElement).value),//this.#setNameFilter(event.target.value)
-							},
+							$change: (event: Event) => OptionsManager.setItem(SORT_FIELD, (event.target as HTMLSelectElement).value),//this.#setNameFilter(event.target.value)
 						}) as HTMLSelectElement,
 					],
 				}),
@@ -68,9 +64,7 @@ export class CharacterSelector {
 					class: 'character-selector-filter-name',
 				}),
 			],
-			events: {
-				click: (event: Event) => { if (event.target == event.currentTarget) { this.hide(); } },
-			}
+			$click: (event: Event) => { if (event.target == event.currentTarget) { this.hide(); } },
 		});
 		return this.#htmlElement;
 	}

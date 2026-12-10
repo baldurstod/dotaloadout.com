@@ -41,25 +41,19 @@ export class ItemList {
 					childs: [
 						this.#htmlItemsSlotFilter = createElement('select', {
 							class: 'item-list-header-slot-filter',
-							events: {
-								change: (event: InputEvent) => this.#setSlotFilter((event.target as HTMLSelectElement).value),
-								keyup: (event: InputEvent) => this.#setSlotFilter((event.target as HTMLSelectElement).value),
-							}
+							$change: event => this.#setSlotFilter((event.target as HTMLSelectElement).value),
+							$keyup: event => this.#setSlotFilter((event.target as HTMLSelectElement).value),
 						}) as HTMLSelectElement,
 						createElement('input', {
 							class: 'item-list-header-slot-filter',
-							events: {
-								change: (event: InputEvent) => this.#setNameFilter((event.target as HTMLSelectElement).value),
-								keyup: (event: InputEvent) => this.#setNameFilter((event.target as HTMLSelectElement).value),
-							}
+							$change: event => this.#setNameFilter((event.target as HTMLSelectElement).value),
+							$keyup: event => this.#setNameFilter((event.target as HTMLSelectElement).value),
 						}),
 						this.#htmlItemsRarityFilter = createElement('select', {
 							class: 'item-list-header-slot-filter',
 							child: createElement('option'),
-							events: {
-								change: (event: InputEvent) => this.#setRarityFilter((event.target as HTMLSelectElement).value),
-								keyup: (event: InputEvent) => this.#setRarityFilter((event.target as HTMLSelectElement).value),
-							}
+							$change: event => this.#setRarityFilter((event.target as HTMLSelectElement).value),
+							$keyup: event => this.#setRarityFilter((event.target as HTMLSelectElement).value),
 						}) as HTMLSelectElement,
 					],
 				}),
@@ -105,9 +99,7 @@ export class ItemList {
 				//src: new URL(customPlayer.imageInventory + '.png', CS2_ECON_URL),
 				//src: customPlayer.imageInventory,
 				parent: this.#htmlCharacterList,
-				events: {
-					click: event => this.selectItem(event.target.item),
-				},
+				$click: event => this.selectItem(event.target.item),
 			});
 		}
 	}*/
@@ -170,9 +162,7 @@ export class ItemList {
 					hidden: !itemTemplate.hasStyles(),
 				}),
 			],
-			events: {
-				click: () => Controller.dispatchEvent(ControllerEvent.ItemClick, { detail: { character: character, itemId: itemTemplate.id } }),
-			}
+			$click: () => Controller.dispatchEvent(ControllerEvent.ItemClick, { detail: { character: character, itemId: itemTemplate.id } }),
 		});
 		this.#htmlItems.set(itemTemplate, htmlItemSlot);
 
