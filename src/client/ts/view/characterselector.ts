@@ -115,14 +115,21 @@ export class CharacterSelector {
 	}
 
 	#updateFilters(): void {
+		let remainder = 0;
+		let autoSelect: Dota2HeroTemplate | undefined;
 		for (const [characterTemplate, characterHtml] of this.#htmlCharacters) {
 			if (this.#matchFilter(characterTemplate)) {
-				//show(characterHtml);
+				++remainder;
 				characterHtml.classList.remove('filtered');
+				autoSelect = characterTemplate;
 			} else {
 				characterHtml.classList.add('filtered');
-				//hide(characterHtml);
 			}
+		}
+
+		if (remainder === 1) {
+			// If we filter only one character, select it
+			this.#selectCharacter(autoSelect!.id);
 		}
 	}
 
