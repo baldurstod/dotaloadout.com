@@ -1,7 +1,7 @@
 import { OptionsManager, OptionsManagerEvent, OptionsManagerEvents } from 'harmony-browser-utils';
 import { createElement, hide, show } from 'harmony-ui';
 import { Dota2HeroTemplate, Dota2HeroTemplates } from 'loadout';
-import { CharacterSelected, Controller, ControllerEvent } from '../controller';
+import { Controller } from '../controller';
 import { createCharacterElement } from './utils/createcharacterelement';
 
 const FILTER_METHOD = 'app.heroselector.filter.method';
@@ -84,7 +84,7 @@ export class CharacterSelector {
 	}
 
 	#selectCharacter(characterId: string): void {
-		Controller.dispatchEvent<CharacterSelected>(ControllerEvent.CharacterSelected, { detail: { characterId: characterId } });
+		Controller.dispatchEvent('characterselected', { detail: { characterId: characterId } });
 		this.hide();
 	}
 

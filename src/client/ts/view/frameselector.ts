@@ -1,7 +1,7 @@
 import { OptionsManager, OptionsManagerEvent, OptionsManagerEvents } from 'harmony-browser-utils';
 import { createElement, createShadowRoot, display, I18n } from 'harmony-ui';
 import frameSelectorCSS from '../../css/frameselector.css';
-import { Controller, ControllerEvent } from '../controller';
+import { Controller } from '../controller';
 
 export class FrameSelector {
 	#shadowRoot?: ShadowRoot;
@@ -19,8 +19,8 @@ export class FrameSelector {
 					max: 1,
 					step: 0.01,
 					$input: (event: Event) => {
-						Controller.dispatchEvent<number>(ControllerEvent.ChangeAnimFrame, { detail: Number((event.target as HTMLInputElement).value) })
-						Controller.dispatchEvent<void>(ControllerEvent.ToolbarPause)
+						Controller.dispatchEvent('changeanimframe', { detail: Number((event.target as HTMLInputElement).value) })
+						Controller.dispatchEvent('toolbar-pause')
 					},
 				}),
 			]

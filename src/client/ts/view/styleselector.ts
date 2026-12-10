@@ -10,7 +10,7 @@ export class StyleSelector {
 	constructor() {
 		Dota2LoadoutController.addEventListener('heroitemadded', event => this.#addItem((event as CustomEvent<Dota2Item>).detail));
 		Dota2LoadoutController.addEventListener('heroitemremoved', event => this.#removeItem((event as CustomEvent<Dota2Item>).detail));
-		Controller.addEventListener(ControllerEvent.CharacterSelected, event => this.#handleCharacterSelected((event as CustomEvent<CharacterSelected>).detail.characterId));
+		Controller.addEventListener('characterselected', event => this.#handleCharacterSelected((event as CustomEvent<CharacterSelected>).detail.characterId));
 	}
 
 	#addItem(item: Dota2Item): void {

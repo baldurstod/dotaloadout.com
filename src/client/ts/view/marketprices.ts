@@ -7,7 +7,7 @@ export class MarketPrices {
 	#htmlElement!: HTMLElement;
 
 	constructor() {
-		Controller.addEventListener(ControllerEvent.SetMarketPrices, (event: Event) => {
+		Controller.addEventListener('setmarketprices', (event: Event) => {
 			this.#htmlElement.innerText = '';
 			for (const [item, price] of (event as CustomEvent<Map<Dota2Item, string>>).detail) {
 				createElement('a', {

@@ -2,7 +2,7 @@ import { OptionsManager } from 'harmony-browser-utils';
 import { createElement, createShadowRoot, defineHarmonySwitch, HarmonySwitchChange, HTMLHarmonySwitchElement, I18n } from 'harmony-ui';
 import { Dota2Hero, Dota2LoadoutController } from 'loadout';
 import unitSelectorCSS from '../../css/unitselector.css';
-import { CharacterSelected, Controller, ControllerEvent } from '../controller';
+import { CharacterSelected, Controller } from '../controller';
 import { CharacterManager } from '../loadout/characters/charactermanager';
 import { Units } from '../loadout/misc/units';
 
@@ -14,7 +14,7 @@ export class UnitSelector {
 
 	constructor() {
 		Dota2LoadoutController.addEventListener('herounitschanged', () => this.#refreshUnits());
-		Controller.addEventListener(ControllerEvent.CharacterSelected, event => this.#handleCharacterSelected((event as CustomEvent<CharacterSelected>).detail.characterId));
+		Controller.addEventListener('characterselected', event => this.#handleCharacterSelected((event as CustomEvent<CharacterSelected>).detail.characterId));
 	}
 
 	#refreshUnits(): void {

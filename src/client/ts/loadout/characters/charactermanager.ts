@@ -3,7 +3,7 @@ import { JSONObject } from 'harmony-types';
 import { Dota2AssetModifier, Dota2Hero, Dota2HeroTemplates, Dota2Item, Dota2ItemManager, Dota2ItemTemplates } from 'loadout';
 import world from '../../../json/datas/world.json';
 import { DOTA2_HEROES_URL } from '../../constants';
-import { CharacterSelected, Controller, ControllerEvent, ItemClick, RemoveItem, ToolbarActivityModifiers, ToolbarActivitySelected } from '../../controller';
+import { CharacterSelected, Controller, ItemClick, RemoveItem, ToolbarActivityModifiers, ToolbarActivitySelected } from '../../controller';
 import { MarketPrice } from '../marketprice';
 import { Unit, Units } from '../misc/units';
 import { loadoutScene } from '../scene';
@@ -16,12 +16,12 @@ export class CharacterManager {
 	static #currentCharacter?: Dota2Hero;
 
 	static {
-		Controller.addEventListener(ControllerEvent.CharacterSelected, event => { void this.#characterSelected((event as CustomEvent<CharacterSelected>).detail.characterId) });
-		Controller.addEventListener(ControllerEvent.ItemClick, event => { void this.#handleItemClick((event as CustomEvent<ItemClick>).detail) });
-		Controller.addEventListener(ControllerEvent.RemoveItem, event => { void this.#removeItem((event as CustomEvent<RemoveItem>).detail.character, (event as CustomEvent<RemoveItem>).detail.itemID) });
-		Controller.addEventListener(ControllerEvent.ToolbarActivitySelected, event => { void this.#currentCharacter?.setActivity((event as CustomEvent<ToolbarActivitySelected>).detail) });
-		Controller.addEventListener(ControllerEvent.ToolbarActivityModifiers, event => { void this.#currentCharacter?.setModifiers((event as CustomEvent<ToolbarActivityModifiers>).detail) });
-		Controller.addEventListener(ControllerEvent.ChangeAnimFrame, (event: Event) => { void this.#changeAnimFrame((event as CustomEvent<number>).detail) });
+		Controller.addEventListener('characterselected', event => { void this.#characterSelected((event as CustomEvent<CharacterSelected>).detail.characterId) });
+		Controller.addEventListener('itemclick', event => { void this.#handleItemClick((event as CustomEvent<ItemClick>).detail) });
+		Controller.addEventListener('removeitem', event => { void this.#removeItem(event.detail.character, (event as CustomEvent<RemoveItem>).detail.itemID) });
+		Controller.addEventListener('toolbar-activity-selected', event => { void this.#currentCharacter?.setActivity((event as CustomEvent<ToolbarActivitySelected>).detail) });
+		Controller.addEventListener('toolbar-activity-modifiers', event => { void this.#currentCharacter?.setModifiers((event as CustomEvent<ToolbarActivityModifiers>).detail) });
+		Controller.addEventListener('changeanimframe', (event: Event) => { void this.#changeAnimFrame((event as CustomEvent<number>).detail) });
 
 
 		/* eslint-disable @typescript-eslint/no-misused-promises */
@@ -66,7 +66,7 @@ export class CharacterManager {
 			Dota2HeroTemplates.addTemplate(worldItem);
 		}
 
-		Controller.dispatchEvent<void>(ControllerEvent.CharactersLoaded);
+		Controller.dispatchEvent('charactersloaded');
 	}
 
 	/*static getCharacterTemplates() {
@@ -194,7 +194,7 @@ export class CharacterManager {
 				prices.set(item, price);
 			}
 		}
-		Controller.dispatchEvent(ControllerEvent.SetMarketPrices, { detail: prices });
+		Controller.dispatchEvent('setmarketprices', { detail: prices });
 	}
 
 	static exportLoadout(): LoadoutJSON {

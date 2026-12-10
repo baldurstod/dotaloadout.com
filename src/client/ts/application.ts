@@ -22,7 +22,7 @@ import french from '../json/i18n/french.json';
 import optionsmanager from '../json/optionsmanager.json';
 import { ENABLE_PATREON_BASE, ENABLE_PATREON_POWERUSER, PATREON_IS_LOGGED, PRODUCTION } from './bundleoptions';
 import { DOTA2_REPOSITORY, MAIN_CANVAS, SHARE_LOADOUT_URL } from './constants';
-import { Controller, ControllerEvent } from './controller';
+import { Controller } from './controller';
 import { GOOGLE_ANALYTICS_ID } from './googleconstants';
 import { CharacterManager, LoadoutJSON } from './loadout/characters/charactermanager';
 import { MarketPrice } from './loadout/marketprice';
@@ -172,28 +172,28 @@ class Application {
 	#initListeners() {
 		window.addEventListener('beforeunload', () => this.#beforeUnload());
 
-		Controller.addEventListener(ControllerEvent.CharactersLoaded, () => this.#appCharacterSelector.show());
-		Controller.addEventListener(ControllerEvent.OpenCharacterSelector, () => this.#appCharacterSelector.show());
-		Controller.addEventListener(ControllerEvent.CharacterSelected, event => this.#characterSelected((event as CustomEvent).detail.characterId));
+		Controller.addEventListener('charactersloaded', () => this.#appCharacterSelector.show());
+		Controller.addEventListener('opencharacterselector', () => this.#appCharacterSelector.show());
+		Controller.addEventListener('characterselected', event => this.#characterSelected((event as CustomEvent).detail.characterId));
 
-		Controller.addEventListener(ControllerEvent.ToolbarPlay, () => Graphics.speed = 1.0);
-		Controller.addEventListener(ControllerEvent.ToolbarPause, () => Graphics.speed = 0.0);
-		Controller.addEventListener(ControllerEvent.ToolbarShare, () => this.#shareLoadout());
-		Controller.addEventListener(ControllerEvent.ToolbarPicture, () => this.#savePicture());
-		Controller.addEventListener(ControllerEvent.ToolbarExportFbx, () => this.#exportToFBX());
-		Controller.addEventListener(ControllerEvent.ToolbarExportObj, () => this.#export3D());
+		Controller.addEventListener('toolbar-play', () => Graphics.speed = 1.0);
+		Controller.addEventListener('toolbar-pause', () => Graphics.speed = 0.0);
+		Controller.addEventListener('toolbarshare', () => this.#shareLoadout());
+		Controller.addEventListener('toolbarpicture', () => this.#savePicture());
+		Controller.addEventListener('toolbarexportfbx', () => this.#exportToFBX());
+		Controller.addEventListener('toolbarexportobj', () => this.#export3D());
 		if (ENABLE_PATREON_POWERUSER) {
-			Controller.addEventListener(ControllerEvent.ExportObj, () => this.#export3D2());
+			Controller.addEventListener('toolbarexportobj', () => this.#export3D2());
 		}
-		Controller.addEventListener(ControllerEvent.ToolbarAbout, () => showAboutLayer());
-		Controller.addEventListener(ControllerEvent.ToolbarBug, () => showBugNotification());
-		Controller.addEventListener(ControllerEvent.ToolbarPatreon, () => this.#handlePatreonClick());
+		Controller.addEventListener('toolbar-about', () => showAboutLayer());
+		Controller.addEventListener('toolbar-bug', () => showBugNotification());
+		Controller.addEventListener('toolbar-patreon', () => this.#handlePatreonClick());
 
-		Controller.addEventListener(ControllerEvent.PanelOptionsOpened, () => Controller.dispatchEvent(ControllerEvent.CloseItemList));
-		Controller.addEventListener(ControllerEvent.PanelOptionsClosed, () => Controller.dispatchEvent(ControllerEvent.OpenItemList));
-		Controller.addEventListener(ControllerEvent.ToolbarAdvancedOptions, () => OptionsManager.showOptionsManager());
+		Controller.addEventListener('panel-options-opened', () => Controller.dispatchEvent('closeitemlist'));
+		Controller.addEventListener('panel-options-closed', () => Controller.dispatchEvent('openitemlist'));
+		Controller.addEventListener('toolbar-advanced-options', () => OptionsManager.showOptionsManager());
 
-		Controller.addEventListener(ControllerEvent.ResetCamera, () => this.#resetCamera());
+		Controller.addEventListener('reset-camera', () => this.#resetCamera());
 	}
 
 	#initHTML(): HTMLElement {

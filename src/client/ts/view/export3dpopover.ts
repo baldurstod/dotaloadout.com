@@ -1,6 +1,6 @@
 import { OptionsManager } from 'harmony-browser-utils';
 import { createElement, defineHarmonySwitch, HTMLHarmonySwitchElement, show } from 'harmony-ui';
-import { Controller, ControllerEvent } from '../controller';
+import { Controller } from '../controller';
 
 export class Export3DPopover {
 	#htmlElement?: HTMLElement;
@@ -40,7 +40,7 @@ export class Export3DPopover {
 				createElement('button', {
 					i18n: '#export_for_3d_print',
 					$click: () => {
-						Controller.dispatchEvent<void>(ControllerEvent.ExportObj);
+						Controller.dispatchEvent('toolbarexportobj');
 						this.#hide();
 					},
 				}),

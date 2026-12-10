@@ -4,7 +4,7 @@ import { OptionsManager, OptionsManagerEvent, OptionsManagerEvents } from 'harmo
 import { ColorPickerEventData, createElement, defineHarmonyColorPicker, defineHarmonyFileInput, defineHarmonySwitch, defineHarmonyTab, defineHarmonyTabGroup, HarmonySwitchChange, HTMLHarmonyColorPickerElement, HTMLHarmonyFileInputElement, HTMLHarmonySwitchElement, HTMLHarmonyTabElement, I18n, isVisible, toggle } from 'harmony-ui';
 import optionsCSS from '../../css/options.css';
 import repositoryEntryCSS from '../../css/repositoryentry.css';
-import { Controller, ControllerEvent } from '../controller';
+import { Controller } from '../controller';
 import { loadoutScene } from '../loadout/scene';
 
 export class Options {
@@ -53,7 +53,7 @@ export class Options {
 									createElement('div', {
 										class: 'option-button',
 										i18n: '#reset_camera',
-										$click: () => Controller.dispatchEvent(ControllerEvent.ResetCamera),
+										$click: () => Controller.dispatchEvent('reset-camera'),
 									}),
 								],
 							}),
@@ -179,7 +179,7 @@ export class Options {
 		});
 
 		//Controller.addEventListener('closeoptions', () => hide(this.#htmlElement));
-		Controller.addEventListener(ControllerEvent.ToolbarOptions, () => this.#toggle());
+		Controller.addEventListener('toolbaroptions', () => this.#toggle());
 
 		OptionsManagerEvents.addEventListener('app.cameras.orbit.polarrotation', (event: Event) => this.#htmlFreeRotation!.state = (event as CustomEvent<OptionsManagerEvent<boolean>>).detail.value);
 		OptionsManagerEvents.addEventListener('app.cameras.default.orthographic', (event: Event) => this.#htmlOrthoCam!.state = (event as CustomEvent<OptionsManagerEvent<boolean>>).detail.value);
@@ -277,11 +277,11 @@ export class Options {
 	#toggle(): void {
 		toggle(this.#htmlElement);
 
-		let event: ControllerEvent;
+		let event: 'panel-options-opened' | 'panel-options-closed';
 		if (isVisible(this.#htmlElement)) {
-			event = ControllerEvent.PanelOptionsOpened;
+			event = 'panel-options-opened';
 		} else {
-			event = ControllerEvent.PanelOptionsClosed;
+			event = 'panel-options-closed';
 		}
 		Controller.dispatchEvent(event);
 	}

@@ -20,14 +20,14 @@ export class ItemList {
 	#filters: Filters = {};
 
 	constructor() {
-		Controller.addEventListener(ControllerEvent.SlotClick, event => {
+		Controller.addEventListener('slotclick', event => {
 			this.#setSlotFilter((event as CustomEvent<SlotClick>).detail);
 			if (this.#htmlItemsSlotFilter) {
 				this.#htmlItemsSlotFilter.value = (event as CustomEvent<SlotClick>).detail;
 			}
 		});
-		Controller.addEventListener(ControllerEvent.CloseItemList, () => hide(this.#htmlElement));
-		Controller.addEventListener(ControllerEvent.OpenItemList, () => show(this.#htmlElement));
+		Controller.addEventListener('closeitemlist', () => hide(this.#htmlElement));
+		Controller.addEventListener('openitemlist', () => show(this.#htmlElement));
 
 		Dota2LoadoutController.addEventListener('heropersonachanged', event => this.#handlePersonaChanged((event as CustomEvent<number>).detail));
 	}
@@ -162,7 +162,7 @@ export class ItemList {
 					hidden: !itemTemplate.hasStyles(),
 				}),
 			],
-			$click: () => Controller.dispatchEvent(ControllerEvent.ItemClick, { detail: { character: character, itemId: itemTemplate.id } }),
+			$click: () => Controller.dispatchEvent('itemclick', { detail: { character: character, itemId: itemTemplate.id } }),
 		});
 		this.#htmlItems.set(itemTemplate, htmlItemSlot);
 

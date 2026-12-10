@@ -2,7 +2,7 @@ import { closeSVG } from 'harmony-svg';
 import { createElement, display, hide, show } from 'harmony-ui';
 import { Dota2Hero, Dota2HeroTemplates, Dota2Item, Dota2LoadoutController } from 'loadout';
 import { DOTA2_DEFAULT_ECON_URL, DOTA2_ECON_URL } from '../constants';
-import { Controller, ControllerEvent, PersonaChanged } from '../controller';
+import { Controller, PersonaChanged } from '../controller';
 import { getPersonaId } from '../utils/persona';
 
 export class ItemSlots {
@@ -17,8 +17,8 @@ export class ItemSlots {
 		Dota2LoadoutController.addEventListener('heroitemadded', event => this.#handleItemAdded((event as CustomEvent<Dota2Item>).detail));
 		Dota2LoadoutController.addEventListener('heropersonachanged', event => this.#handlePersonaChanged((event as CustomEvent<PersonaChanged>).detail));
 
-		Controller.addEventListener(ControllerEvent.CloseItemList, () => hide(this.#htmlElement));
-		Controller.addEventListener(ControllerEvent.OpenItemList, () => show(this.#htmlElement));
+		Controller.addEventListener('closeitemlist', () => hide(this.#htmlElement));
+		Controller.addEventListener('openitemlist', () => show(this.#htmlElement));
 	}
 
 	#initHTML(): HTMLElement {
@@ -39,7 +39,7 @@ export class ItemSlots {
 							//innerText: characterTemplate.name,
 						}),
 					],
-					$click: () => Controller.dispatchEvent<void>(ControllerEvent.OpenCharacterSelector),
+					$click: () => Controller.dispatchEvent('opencharacterselector'),
 				}),
 				this.#htmlSlotsContainer = createElement('div', { class: 'item-slots-list' }),
 
@@ -92,17 +92,17 @@ export class ItemSlots {
 							class: 'item-slot-remove',
 							innerHTML: closeSVG,
 							$click: event => {
-								Controller.dispatchEvent(ControllerEvent.RemoveItem, {
+								Controller.dispatchEvent('removeitem', {
 									detail: {
-										character: this.#currentCharacter,
-										itemID: htmlItemSlot.getAttribute('item-id'),
+										character: this.#currentCharacter!,
+										itemID: htmlItemSlot.getAttribute('item-id')!,
 									}
 								});
 								event.stopPropagation();
 							},
 						}),
 					],
-					$click: () => Controller.dispatchEvent(ControllerEvent.SlotClick, { detail: itemSlot.SlotName }),
+					$click: () => Controller.dispatchEvent('slotclick', { detail: itemSlot.SlotName }),
 				});
 				if ((itemSlot?.DisplayInLoadout ?? '1') == '0') {
 					hide(htmlItemSlot);

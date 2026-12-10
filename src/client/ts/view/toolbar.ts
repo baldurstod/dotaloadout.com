@@ -10,7 +10,7 @@ function createButton(svg: string, event: ControllerEvent, i18n: string): HTMLEl
 		class: 'toolbar-button',
 		i18n: { title: i18n, },
 		innerHTML: svg,
-		$click: () => Controller.dispatchEvent(event, {}),
+		$click: () => Controller.dispatchEvent(event as any, {}),
 	});
 }
 
@@ -28,12 +28,12 @@ export class Toolbar {
 	}
 
 	#initListeners(): void {
-		Controller.addEventListener(ControllerEvent.ToolbarPlay, () => {
+		Controller.addEventListener('toolbar-play', () => {
 			hide(this.#htmlPlay);
 			show(this.#htmlPause);
 
 		});
-		Controller.addEventListener(ControllerEvent.ToolbarPause, () => {
+		Controller.addEventListener('toolbar-pause', () => {
 			show(this.#htmlPlay);
 			hide(this.#htmlPause);
 		});
@@ -74,17 +74,17 @@ export class Toolbar {
 				createElement('div', {
 					class: 'toolbar-buttons',
 					childs: [
-						this.#htmlPlay = createButton(playSVG, ControllerEvent.ToolbarPlay, '#play'),
-						this.#htmlPause = createButton(pauseSVG, ControllerEvent.ToolbarPause, '#pause'),
-						createButton(shareSVG, ControllerEvent.ToolbarShare, '#share_current_loadout'),
-						createButton(photoCameraSVG, ControllerEvent.ToolbarPicture, '#save_picture'),
-						this.#htmlExportFBXButton = createButton(viewInArSVG, ControllerEvent.ToolbarExportFbx, '#export_fbx'),
-						this.#htmlExportOBJButton = createButton(print3dSVG, ControllerEvent.ToolbarExportObj, '#export_for_3d_print'),
-						createButton(bugReportSVG, ControllerEvent.ToolbarBug, '#report_bug'),
-						createButton(settingsSVG, ControllerEvent.ToolbarOptions, '#options'),
-						createButton(manufacturingSVG, ControllerEvent.ToolbarAdvancedOptions, '#advanced_options'),
-						createButton(moreHorizSVG, ControllerEvent.ToolbarAbout, '#about'),
-						createButton(patreonLogoSVG, ControllerEvent.ToolbarPatreon, '#patreon'),
+						this.#htmlPlay = createButton(playSVG, 'toolbar-play', '#play'),
+						this.#htmlPause = createButton(pauseSVG, 'toolbar-pause', '#pause'),
+						createButton(shareSVG, 'toolbarshare', '#share_current_loadout'),
+						createButton(photoCameraSVG, 'toolbarpicture', '#save_picture'),
+						this.#htmlExportFBXButton = createButton(viewInArSVG, 'toolbarexportfbx', '#export_fbx'),
+						this.#htmlExportOBJButton = createButton(print3dSVG, 'toolbarexportobj', '#export_for_3d_print'),
+						createButton(bugReportSVG, 'toolbar-bug', '#report_bug'),
+						createButton(settingsSVG, 'toolbaroptions', '#options'),
+						createButton(manufacturingSVG, 'toolbar-advanced-options', '#advanced_options'),
+						createButton(moreHorizSVG, 'toolbar-about', '#about'),
+						createButton(patreonLogoSVG, 'toolbar-patreon', '#patreon'),
 					]
 				}),
 			],
@@ -118,11 +118,11 @@ export class Toolbar {
 	}
 
 	#handleActivitySelected(activity: string): void {
-		Controller.dispatchEvent(ControllerEvent.ToolbarActivitySelected, { detail: activity });
+		Controller.dispatchEvent('toolbar-activity-selected', { detail: activity });
 	}
 
 	#handleActivityModifiersChanged(modifiers: string): void {
-		Controller.dispatchEvent(ControllerEvent.ToolbarActivityModifiers, { detail: modifiers.split(' ') });
+		Controller.dispatchEvent('toolbar-activity-modifiers', { detail: modifiers.split(' ') });
 	}
 
 	setActivity(activity: string): void {
