@@ -50,13 +50,14 @@
 .icon {
 	height: 100%;
 	width: 100%;
-	background-size: 100% auto;
-	background-repeat: no-repeat;
+	background-size: calc(var(--side) * 100%);
 	cursor: pointer;
+	background-position-x: calc(var(--col) * -1 * var(--hero-icon-width));
+	background-position-y: calc(var(--row) * -1 * var(--hero-icon-height));
 }
 
 .hero-icon {
-	background-image: url('https://dota2content.dotaloadout.com/generated/heroes.jpeg');
+	background-image: url('https://dota2content.dotaloadout.com/generated/heroes.jpg');
 }
 
 .hero-name {

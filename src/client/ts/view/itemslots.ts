@@ -1,9 +1,10 @@
 import { closeSVG } from 'harmony-svg';
 import { createElement, display, hide, show } from 'harmony-ui';
-import { Dota2Hero, Dota2HeroTemplates, Dota2Item, Dota2LoadoutController } from 'loadout';
+import { Dota2Hero, Dota2Item, Dota2LoadoutController } from 'loadout';
 import { DOTA2_DEFAULT_ECON_URL, DOTA2_ECON_URL } from '../constants';
 import { Controller, PersonaChanged } from '../controller';
 import { getPersonaId } from '../utils/persona';
+import { getHeroPos } from './utils/createcharacterelement';
 
 export class ItemSlots {
 	#htmlElement?: HTMLElement;
@@ -61,13 +62,13 @@ export class ItemSlots {
 		this.#htmlSlotsContainer!.innerText = '';
 		this.#htmlSlots.clear();
 
-		const heroCount = Dota2HeroTemplates.heroCount;
-
 		// Hero order id starts at 1
 		// we use heroCount - 1 to acknowledge the fact that 0% means top is aligned with top edge and 100% bottom is aligned with bottom edge
 		if (character.isHero()) {
+			const pos = getHeroPos(character.template);
+
 			this.#htmlCharacterIcon!.className = 'icon hero-icon';
-			this.#htmlCharacterIcon!.style = `background-position-y:${(character.heroOrderId - 1) / (heroCount - 1) * 100}%`;
+			this.#htmlCharacterIcon!.style = `--side:${pos[0]};--col:${pos[1]};--row:${pos[2]};`;
 		} else {
 			this.#htmlCharacterIcon!.className = `icon world-slot-${character.id}`;
 		}
